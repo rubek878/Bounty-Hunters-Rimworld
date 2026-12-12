@@ -23,3 +23,6 @@ RimWorld 1.7. No hard dependencies. Optional: Hospitality, Odyssey (hack termina
 
 ## License
 MIT, see `LICENSE`.
+
+## AI disclosure
+This mod was made with the help of artificial intelligence (AI).
