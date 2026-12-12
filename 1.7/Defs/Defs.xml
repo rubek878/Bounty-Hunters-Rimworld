@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Defs>
+
+	<ThingDef ParentName="BuildingBase">
+		<defName>BH_BountyHologram</defName>
+		<label>bounty hologram</label>
+		<description>A holographic projector that lists bounty contracts. Select it and press the button to see targets, payouts and distances. Needs power.</description>
+		<thingClass>BountyHologram.Building_BountyHologram</thingClass>
+		<graphicData>
+			<texPath>Things/Building/BountyHologram</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>14</pathCost>
+		<fillPercent>0.25</fillPercent>
+		<rotatable>false</rotatable>
+		<size>(1,1)</size>
+		<tickerType>Normal</tickerType>
+		<statBases>
+			<MaxHitPoints>120</MaxHitPoints>
+			<WorkToBuild>2500</WorkToBuild>
+			<Flammability>0.5</Flammability>
+		</statBases>
+		<costList>
+			<Steel>60</Steel>
+			<ComponentIndustrial>4</ComponentIndustrial>
+		</costList>
+		<terrainAffordanceNeeded>Light</terrainAffordanceNeeded>
+		<designationCategory>Misc</designationCategory>
+		<comps>
+			<li Class="CompProperties_Power">
+				<compClass>CompPowerTrader</compClass>
+				<basePowerConsumption>80</basePowerConsumption>
+			</li>
+			<li Class="CompProperties_Flickable" />
+			<li Class="CompProperties_Glower">
+				<glowRadius>4</glowRadius>
+				<glowColor>(90,190,255,0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<!-- Extraction point for "Escort" contracts -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>BH_ExtractionBeacon</defName>
+		<label>extraction beacon</label>
+		<description>Marks the extraction point. Bring the VIP next to it.</description>
+		<graphicData>
+			<texPath>Things/Building/BH_ExtractionBeacon</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>14</pathCost>
+		<fillPercent>0.2</fillPercent>
+		<rotatable>false</rotatable>
+		<size>(1,1)</size>
+		<statBases>
+			<MaxHitPoints>1000</MaxHitPoints>
+			<Flammability>0</Flammability>
+		</statBases>
+		<building>
+			<claimable>false</claimable>
+			<deconstructible>false</deconstructible>
+			<repairable>false</repairable>
+		</building>
+		<comps>
+			<li Class="CompProperties_Glower">
+				<glowRadius>6</glowRadius>
+				<glowColor>(80,220,255,0)</glowColor>
+			</li>
+		</comps>
+	</ThingDef>
+
+	<JobDef>
+		<defName>BH_HackTerminal</defName>
+		<driverClass>BountyHologram.JobDriver_HackTerminal</driverClass>
+		<reportString>hacking TargetA.</reportString>
+		<allowOpportunisticPrefix>false</allowOpportunisticPrefix>
+	</JobDef>
+
+	<!-- Target of "Hack" contracts: a colonist with Intellectual 4+ has to stand next to it for a while. -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>BH_HackTerminal</defName>
+		<label>hideout data terminal</label>
+		<description>A terminal holding records somebody wants. Select a colonist with Intellectual 4+ and right-click it to hack. Destroying it loses the data.</description>
+		<thingClass>BountyHologram.Building_HackTerminal</thingClass>
+		<graphicData>
+			<texPath>Things/Building/BH_DataTerminal</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>14</pathCost>
+		<fillPercent>0.4</fillPercent>
+		<rotatable>false</rotatable>
+		<size>(1,1)</size>
+		<hasInteractionCell>true</hasInteractionCell>
+		<interactionCellOffset>(0,0,1)</interactionCellOffset>
+		<statBases>
+			<MaxHitPoints>250</MaxHitPoints>
+			<Flammability>0.4</Flammability>
+		</statBases>
+		<building>
+			<claimable>false</claimable>
+			<deconstructible>false</deconstructible>
+			<repairable>false</repairable>
+		</building>
+	</ThingDef>
+
+	<!-- Target of "Sabotage" contracts: destroy it (shoot it, burn it, blow it up). -->
+	<ThingDef ParentName="BuildingBase">
+		<defName>BH_SabotageTarget</defName>
+		<label>hideout supply cache</label>
+		<description>Crates of weapons, fuel and ammunition belonging to a gang. Somebody wants it gone.</description>
+		<graphicData>
+			<texPath>Things/Building/BH_SabotageTarget</texPath>
+			<graphicClass>Graphic_Single</graphicClass>
+			<drawSize>(1,1)</drawSize>
+		</graphicData>
+		<altitudeLayer>Building</altitudeLayer>
+		<passability>PassThroughOnly</passability>
+		<pathCost>14</pathCost>
+		<fillPercent>0.4</fillPercent>
+		<rotatable>false</rotatable>
+		<size>(1,1)</size>
+		<statBases>
+			<MaxHitPoints>300</MaxHitPoints>
+			<Flammability>1</Flammability>
+		</statBases>
+		<building>
+			<claimable>false</claimable>
+			<deconstructible>false</deconstructible>
+			<repairable>false</repairable>
+		</building>
+	</ThingDef>
+
+	<WorldObjectDef ParentName="StaticWorldObjectBase">
+		<defName>BH_BountyCamp</defName>
+		<label>bounty camp</label>
+		<description>The hideout of a bounty target and his gang.</description>
+		<worldObjectClass>BountyHologram.BountyCamp</worldObjectClass>
+		<expandingIcon>true</expandingIcon>
+		<expandingIconPriority>10</expandingIconPriority>
+		<canBePlayerHome>false</canBePlayerHome>
+		<comps>
+			<li Class="WorldObjectCompProperties_FormCaravan" />
+			<li Class="WorldObjectCompProperties_EnterCooldown" />
+			<li Class="WorldObjectCompProperties_TimedDetectionRaids" />
+		</comps>
+	</WorldObjectDef>
+
+	<!-- Hidden faction for rival hunters on a mission map: hostile to you and to everyone else, so they fight the target too. -->
+	<FactionDef>
+		<defName>BH_HunterGuild</defName>
+		<label>bounty hunters</label>
+		<description>Independent bounty hunters competing for contracts.</description>
+		<pawnSingular>hunter</pawnSingular>
+		<pawnsPlural>hunters</pawnsPlural>
+		<fixedName>Bounty hunters</fixedName>
+		<hidden>true</hidden>
+		<humanlikeFaction>true</humanlikeFaction>
+		<hiddenIdeo>true</hiddenIdeo>
+		<canMakeRandomly>false</canMakeRandomly>
+		<permanentEnemy>true</permanentEnemy>
+		<permanentEnemyToEveryoneExceptPlayer>true</permanentEnemyToEveryoneExceptPlayer>
+		<techLevel>Spacer</techLevel>
+		<requiredCountAtGameStart>0</requiredCountAtGameStart>
+		<colorSpectrum>
+			<li>(0.9, 0.7, 0.2)</li>
+			<li>(0.8, 0.4, 0.1)</li>
+		</colorSpectrum>
+	</FactionDef>
+
+	<!-- Ambush convoy: loaded down, so it walks slower. -->
+	<HediffDef>
+		<defName>BH_ConvoyLoaded</defName>
+		<label>heavily loaded</label>
+		<description>Carrying a heavy load. Moves slower than normal.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.8, 0.8, 0.8)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<setMax>0.65</setMax>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Escort VIP: hurt and slow, so the walk is a real escort. -->
+	<HediffDef>
+		<defName>BH_VipExhausted</defName>
+		<label>exhausted VIP</label>
+		<description>Hurt and worn out. Moves much slower than normal.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1, 0.8, 0.4)</defaultLabelColor>
+		<isBad>true</isBad>
+		<tendable>false</tendable>
+		<stages>
+			<li>
+				<capMods>
+					<li>
+						<capacity>Moving</capacity>
+						<setMax>0.5</setMax>
+					</li>
+				</capMods>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Temporary buff for hunters (and their people) who fight for you: the stronger the hunter, the stronger the buff (not your relation). -->
+	<HediffDef>
+		<defName>BH_AllyResolve</defName>
+		<label>allied resolve</label>
+		<description>A hunter fighting for someone he respects. The more experienced the hunter, the sharper he is.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(0.5, 0.95, 0.8)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>0.2</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<minSeverity>0</minSeverity>
+				<label>average hunter</label>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.06</ShootingAccuracyPawn>
+					<MoveSpeed>0.3</MoveSpeed>
+					<PainShockThreshold>0.15</PainShockThreshold>
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>0.85</AimingDelayFactor>
+					<RangedCooldownFactor>0.85</RangedCooldownFactor>
+					<IncomingDamageFactor>0.8</IncomingDamageFactor>
+					<MeleeDamageFactor>1.05</MeleeDamageFactor>
+					<InjuryHealingFactor>1.2</InjuryHealingFactor>
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.4</minSeverity>
+				<label>skilled hunter</label>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.1</ShootingAccuracyPawn>
+					<MoveSpeed>0.5</MoveSpeed>
+					<PainShockThreshold>0.25</PainShockThreshold>
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>0.75</AimingDelayFactor>
+					<RangedCooldownFactor>0.75</RangedCooldownFactor>
+					<IncomingDamageFactor>0.65</IncomingDamageFactor>
+					<MeleeDamageFactor>1.15</MeleeDamageFactor>
+					<InjuryHealingFactor>1.4</InjuryHealingFactor>
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.7</minSeverity>
+				<label>veteran hunter</label>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.13</ShootingAccuracyPawn>
+					<MoveSpeed>0.8</MoveSpeed>
+					<PainShockThreshold>0.3</PainShockThreshold>
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>0.65</AimingDelayFactor>
+					<RangedCooldownFactor>0.65</RangedCooldownFactor>
+					<IncomingDamageFactor>0.5</IncomingDamageFactor>
+					<MeleeDamageFactor>1.25</MeleeDamageFactor>
+					<InjuryHealingFactor>1.6</InjuryHealingFactor>
+				</statFactors>
+			</li>
+			<li>
+				<minSeverity>0.9</minSeverity>
+				<label>elite hunter</label>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
+					<MoveSpeed>1.0</MoveSpeed>
+					<PainShockThreshold>0.4</PainShockThreshold>
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>0.55</AimingDelayFactor>
+					<RangedCooldownFactor>0.55</RangedCooldownFactor>
+					<IncomingDamageFactor>0.35</IncomingDamageFactor>
+					<MeleeDamageFactor>1.3</MeleeDamageFactor>
+					<InjuryHealingFactor>2</InjuryHealingFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+	<!-- Elite bounty hunters: one of them is meant to be worth about four clone commandos (16 shooting, 12 melee, blaster rifles)
+	     fighting together, not counting any gang. Tweak the numbers below to rebalance. -->
+	<HediffDef>
+		<defName>BH_EliteHunter</defName>
+		<label>elite hunter</label>
+		<description>Years of contract killing: lightning-fast aim, unnerving composure and a body that shrugs off wounds.</description>
+		<hediffClass>HediffWithComps</hediffClass>
+		<defaultLabelColor>(1, 0.78, 0.1)</defaultLabelColor>
+		<isBad>false</isBad>
+		<tendable>false</tendable>
+		<initialSeverity>1</initialSeverity>
+		<maxSeverity>1</maxSeverity>
+		<stages>
+			<li>
+				<statOffsets>
+					<ShootingAccuracyPawn>0.15</ShootingAccuracyPawn>
+					<MeleeHitChance>0.10</MeleeHitChance>
+					<MeleeDodgeChance>0.10</MeleeDodgeChance>
+					<MoveSpeed>0.6</MoveSpeed>
+					<PainShockThreshold>0.4</PainShockThreshold>
+				</statOffsets>
+				<statFactors>
+					<AimingDelayFactor>0.5</AimingDelayFactor>
+					<RangedCooldownFactor>0.55</RangedCooldownFactor>
+					<IncomingDamageFactor>0.3</IncomingDamageFactor>
+					<MeleeDamageFactor>1.3</MeleeDamageFactor>
+					<MeleeCooldownFactor>0.7</MeleeCooldownFactor>
+					<InjuryHealingFactor>2</InjuryHealingFactor>
+				</statFactors>
+			</li>
+		</stages>
+	</HediffDef>
+
+</Defs>

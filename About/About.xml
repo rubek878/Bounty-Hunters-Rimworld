@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+	<name>Bounty Hologram</name>
+	<author>Rubek</author>
+	<packageId>sebastian.bountyhologram</packageId>
+	<modVersion>1.0.0</modVersion>
+	<description>Buildable bounty hologram with contracts, rival bounty hunters and a living hunter scene.
+
+CONTRACTS
+- 18 mission types: Kill, Capture, Hunt, Retrieve, Sabotage, Hack (needs Odyssey), Raze, Rescue, Cull, Demolish, Duel, Ambush, Defend, Escort, Assassinate, Hostage swap, Reinforce (urgent, expires fast) and Prison break.
+- 5 difficulty levels, HIGH PAY premium contracts, deadlines, filters and sorting, an ACTIVE tab and a HISTORY tab with statistics.
+- Offers refresh over time, old ones expire. Declining or letting offers expire never costs reputation.
+
+RIVAL HUNTERS
+- Ten named hunters (elite, skilled, average) with top-tier gear taken from whatever mods you have loaded.
+- Many contracts are reserved by a hunter: ask to join (you get 25-50% of the reward depending on relation) or take it anyway and make an enemy.
+- Hunters gain reputation and skill over time, some come to resent your success, feuds happen, proteges and heirs take over when a hunter falls.
+- Build relations with gifts, shared contracts and visits. Friends tip you off, hire out, team up on contracts and drop in to help during raids, bringing their protege and gang.
+
+MOD OPTIONS
+- Max offers, offer refresh speed, hunter death rate, contract payout percentage and HIGH PAY multiplier.
+
+Works with any mod list. Optional integration: Hospitality (hunters visit as guests), Odyssey (hack terminal missions), Biotech.</description>
+	<supportedVersions>
+		<li>1.7</li>
+	</supportedVersions>
+	<loadAfter>
+		<li>Ludeon.RimWorld</li>
+		<li>Ludeon.RimWorld.Biotech</li>
+		<li>Ludeon.RimWorld.Odyssey</li>
+		<li>Orion.Hospitality</li>
+	</loadAfter>
+</ModMetaData>
