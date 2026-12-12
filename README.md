@@ -13,16 +13,13 @@ A buildable hologram that lists bounty contracts, with rival bounty hunters you 
 Kill, Capture, Hunt, Retrieve, Sabotage, Hack (needs Odyssey), Raze, Rescue, Cull, Demolish, Duel, Ambush, Defend, Escort, Assassinate, Hostage swap, Reinforce and Prison break.
 
 ## Install
-Copy the `BountyHologram` folder into `RimWorld/Mods`, or subscribe on the Steam Workshop. Build the "Bounty hologram" (Misc tab, needs power).
+Copy the `BountyHologram` folder into `RimWorld/Mods`. Build the "Bounty hologram" (Misc tab, needs power).
 
 ## Compatibility
 RimWorld 1.7. No hard dependencies. Optional: Hospitality, Odyssey (hack terminal missions), Biotech. Safe to add to an existing save.
 
 ## Building from source
 `cd Source && dotnet build -c Release` (the project expects `Assembly-CSharp.dll` and the Unity assemblies, see `BountyHologram.csproj`). Output goes to `1.7/Assemblies`.
-
-## Steam Workshop
-https://steamcommunity.com/sharedfiles/filedetails/?id=3854543837
 
 ## License
 MIT, see `LICENSE`.
